@@ -117,7 +117,7 @@ jobs:
       contents: read
       actions: read
       id-token: write
-    uses: tsilva/.github/.github/workflows/production-sentry-fleet-prebuilt.yml@f13c0e322fb00aa8bbefdfb8d25a3740734737d2
+    uses: tsilva/.github/.github/workflows/production-sentry-fleet-prebuilt.yml@a2cad9778b1640e8f5a07a148e297901c82cd637
     with:
       project_id: prj_RWYGMgqwSR27K49CkXMtCwCtH9Pq
       project_name: dedrive
