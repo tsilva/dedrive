@@ -23,3 +23,10 @@ Production delivery classifies public settings through the pinned `configNames` 
 ## Staging a prebuilt deployment
 
 Use **Actions → Production delivery → Run workflow → main** with **stage_prebuilt** selected to build and verify a Vercel deployment while production domains keep serving the live release. Leave the option clear for a production delivery.
+
+## Sentry release monitoring
+
+The Production build supplies `NEXT_PUBLIC_SENTRY_DSN` from public Config
+and uploads source maps to `tsilva/dedrive` under the exact deployment commit.
+The shared Sentry workflow reads `SENTRY_AUTH_TOKEN` from GitHub Production
+for the build. Vercel runtime uses the DSN for error reporting.
