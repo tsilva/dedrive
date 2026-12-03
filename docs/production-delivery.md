@@ -26,7 +26,4 @@ Use **Actions → Production delivery → Run workflow → main** with **stage_p
 
 ## Sentry release monitoring
 
-The Production build supplies `NEXT_PUBLIC_SENTRY_DSN` from public Config
-and uploads source maps to `tsilva/dedrive` under the exact deployment commit.
-The shared Sentry workflow reads `SENTRY_AUTH_TOKEN` from GitHub Production
-for the build. Vercel runtime uses the DSN for error reporting.
+The Production build supplies `NEXT_PUBLIC_SENTRY_DSN` from public Config. The shared workflow seals browser source maps, then uploads them to `tsilva/dedrive` under the exact deployment commit using the trusted Production job. Promotion requires Sentry to confirm the upload. The app build and Vercel runtime never receive the upload key.

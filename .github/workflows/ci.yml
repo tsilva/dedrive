@@ -19,19 +19,12 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Set up Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: 24
-
       - name: Check gateway credential boundary offline
         run: python3 scripts/test_openrouter_preflight.py
 
-      - name: Enable pnpm
-        run: corepack enable
-
-      - name: Install locked dependencies
-        run: pnpm install --frozen-lockfile
+      - uses: tsilva/.github/.github/actions/setup-node-pnpm@aa93a1f3e7d45cc53bdbe13d0c818c5f379c0306
+        with:
+          node-version: "24"
 
       - name: Audit dependency graph
         run: pnpm audit

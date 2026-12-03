@@ -24,7 +24,10 @@ function getGitVersion() {
 
 const gitVersion = getGitVersion();
 
+const handoffSourceMaps = process.env.SENTRY_MAP_HANDOFF === "true";
+
 const nextConfig = {
+  productionBrowserSourceMaps: handoffSourceMaps,
   env: {
     NEXT_PUBLIC_GIT_HASH: gitVersion.hash,
     NEXT_PUBLIC_GIT_DATE: gitVersion.date,
@@ -52,6 +55,9 @@ const nextConfig = {
 
 const uploadSourceMaps = process.env.REQUIRE_SOURCE_MAPS === "true";
 const release = process.env.VERCEL_GIT_COMMIT_SHA;
+if (handoffSourceMaps && (!process.env.NEXT_PUBLIC_SENTRY_DSN || !release)) {
+  throw new Error("Missing public Sentry DSN or release for encrypted source-map handoff");
+}
 if (uploadSourceMaps && (!process.env.SENTRY_AUTH_TOKEN || !process.env.NEXT_PUBLIC_SENTRY_DSN || !release)) {
   throw new Error("Missing Sentry build token, public DSN, or release commit");
 }
