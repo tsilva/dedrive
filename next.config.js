@@ -1,5 +1,6 @@
 /** @type {import('next').NextConfig} */
 const { execSync } = require('child_process');
+const { withSentryConfig } = require('@sentry/nextjs/config');
 
 const defaultSecurityHeaders = [
   { key: 'X-Content-Type-Options', value: 'nosniff' },
@@ -23,7 +24,10 @@ function getGitVersion() {
 
 const gitVersion = getGitVersion();
 
+const handoffSourceMaps = process.env.SENTRY_MAP_HANDOFF === "true";
+
 const nextConfig = {
+  productionBrowserSourceMaps: handoffSourceMaps,
   env: {
     NEXT_PUBLIC_GIT_HASH: gitVersion.hash,
     NEXT_PUBLIC_GIT_DATE: gitVersion.date,
@@ -49,4 +53,22 @@ const nextConfig = {
   },
 };
 
-module.exports = nextConfig;
+const uploadSourceMaps = process.env.REQUIRE_SOURCE_MAPS === "true";
+const release = process.env.VERCEL_GIT_COMMIT_SHA;
+if (handoffSourceMaps && (!process.env.NEXT_PUBLIC_SENTRY_DSN || !release)) {
+  throw new Error("Missing public Sentry DSN or release for encrypted source-map handoff");
+}
+if (uploadSourceMaps && (!process.env.SENTRY_AUTH_TOKEN || !process.env.NEXT_PUBLIC_SENTRY_DSN || !release)) {
+  throw new Error("Missing Sentry build token, public DSN, or release commit");
+}
+
+module.exports = withSentryConfig(nextConfig, {
+  org: "tsilva",
+  project: "dedrive",
+  authToken: uploadSourceMaps ? process.env.SENTRY_AUTH_TOKEN : undefined,
+  release: { name: release, setCommits: false },
+  sourcemaps: { disable: !uploadSourceMaps },
+  webpack: { disableSentryConfig: !uploadSourceMaps },
+  useRunAfterProductionCompileHook: uploadSourceMaps ? undefined : false,
+  bundleSizeOptimizations: { excludeDebugStatements: true },
+});
