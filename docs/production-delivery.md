@@ -1,6 +1,6 @@
 # Production delivery
 
-A successful `CI` completion for a push to `main` triggers `.github/workflows/production-delivery.yml` through `workflow_run`. It tests delivery boundaries and rechecks the same commit’s already successful CI before retrieving secrets. Then it syncs the fixed production allowlist in `.github/scripts/production-delivery.json`, builds that exact commit on GitHub Actions, stages the prebuilt Vercel deployment, and verifies it before promotion. Vercel’s automatic Git deployments are disabled so they cannot race the sync.
+A successful `CI` completion for a push to `main` triggers `.github/workflows/production-delivery.yml` through `workflow_run`. The shared `production-ci-check.yml@main` tests delivery boundaries and rechecks the same commit’s already successful CI before retrieving secrets. Then it syncs the fixed production allowlist in `.github/scripts/production-delivery.json`, builds that exact commit on GitHub Actions, stages the prebuilt Vercel deployment, and verifies it before promotion. Vercel’s automatic Git deployments are disabled so they cannot race the sync.
 
 Automatic delivery accepts only successful main-push CI from this repository,
 for the same SHA as the delivery run and the current head of `main`. The CI
