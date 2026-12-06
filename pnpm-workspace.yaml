@@ -14,3 +14,5 @@ minimumReleaseAgeExclude:
   - '@next/swc-win32-x64-msvc@16.4.5'
   - 'next@16.4.5'
   - source-map-js@1.2.2
+  # GHSA-3924-r96c-gp9w security fix. Remove after normal eligibility.
+  - minimatch@11.0.10
