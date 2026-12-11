@@ -22,3 +22,12 @@ Deployment tokens need rotation before they expire.
 ## Sentry release monitoring
 
 The Production build supplies `NEXT_PUBLIC_SENTRY_DSN` from public Config. The shared workflow seals browser source maps, then uploads them to `tsilva/dedrive` under the exact deployment commit using the trusted Production job. Promotion requires Sentry to confirm the upload. The app build and Vercel runtime never receive the upload key.
+
+## Documentation-only changes
+
+CI still runs on `main`. Before automatic delivery, GitHub compares the candidate
+with the previous successful automatic run. Changes confined to Markdown under
+`docs/` and the root documentation files listed in the workflow skip deployment.
+The check considers both names of a renamed file. Mixed changes, missing history,
+divergent commits and comparisons of 300 or more files follow normal delivery.
+Manual and secret-change dispatches still require successful CI and bypass this filter.
