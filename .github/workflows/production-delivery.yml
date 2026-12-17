@@ -121,9 +121,10 @@ jobs:
     permissions:
       contents: read
       actions: read
-    uses: tsilva/.github/.github/workflows/production-vercel-project-check.yml@12835a045cc6dbaecb928e9d318f076fdc236a20
-    secrets:
-      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      id-token: write
+    uses: tsilva/.github/.github/workflows/vercel-fleet.yml@05a452b5f5ca0ad5fff9d41779aa242144094385
+    with:
+      operation: sync
 
   publish:
     needs: sync
@@ -142,7 +143,7 @@ jobs:
       contents: read
       actions: read
       id-token: write
-    uses: tsilva/.github/.github/workflows/production-sentry-fleet-prebuilt.yml@a2cad9778b1640e8f5a07a148e297901c82cd637
+    uses: tsilva/.github/.github/workflows/broker-sentry.yml@05a452b5f5ca0ad5fff9d41779aa242144094385
     with:
       project_id: prj_RWYGMgqwSR27K49CkXMtCwCtH9Pq
       project_name: dedrive
@@ -150,5 +151,3 @@ jobs:
       public_environment: '["NEXT_PUBLIC_GA_MEASUREMENT_ID","NEXT_PUBLIC_GOOGLE_CLIENT_ID","NEXT_PUBLIC_SENTRY_DSN"]'
       inject_browser_maps: true
       promote: ${{ !inputs.stage_prebuilt }}
-    secrets:
-      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}

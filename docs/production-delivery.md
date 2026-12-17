@@ -2,14 +2,14 @@
 
 Successful main-push CI starts `.github/workflows/production-delivery.yml` through
 `workflow_run`. The shared `production-ci-check.yml` verifies that the latest CI
-for the exact commit succeeded. The pinned `production-vercel-project-check.yml`
+for the exact commit succeeded. The pinned `vercel-fleet.yml`
 rechecks CI and verifies the Vercel team, project, and linked GitHub repository
 before staging. Forked, failed, stale, and superseded CI runs cannot deploy.
 
-The project has no application runtime keys to sync. Project verification uses
-the existing `VERCEL_TOKEN` in the protected GitHub Production environment.
-It sends read-only requests to GitHub and Vercel without reading Infisical or
-changing environment variables. The Sentry uploader retains its separate
+The project has no application runtime keys to sync. The pinned broker reads
+only the deployment token from the isolated `dedrive-vercel-broker` Infisical
+project (`prod`, root) through GitHub OIDC. The build receives only public
+settings. Project verification leaves environment variables unchanged. The Sentry uploader retains its separate
 Production credential route.
 
 GitHub Actions builds and stages a prebuilt deployment from the verified
