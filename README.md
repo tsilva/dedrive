@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="logo.png" alt="dedrive" width="512" />
+  <img src="logo.png" alt="dedrive" width="280" />
   <br />
   <!-- repo-tagline:start -->
   <strong>🔍 Find duplicate Google Drive files with a private cleanup workflow 🧹</strong>

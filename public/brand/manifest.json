@@ -54,14 +54,14 @@
       "key": "root-logo",
       "kind": "logo",
       "target": "repository",
-      "strategy": "synced_from_logo",
+      "strategy": "readme-logo",
       "path": "../../logo.png",
       "size": [
         1024,
-        1024
+        949
       ],
-      "width": 908,
-      "height": 748
+      "width": 1024,
+      "height": 949
     },
     {
       "key": "web-seo-favicon-16",
