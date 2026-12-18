@@ -100,7 +100,7 @@ jobs:
     permissions:
       contents: read
       actions: read
-    uses: tsilva/.github/.github/workflows/production-ci-check.yml@a160737d516e003eb882635058702e6ee89abce1
+    uses: tsilva/.github/.github/workflows/production-ci-check.yml@3b2ee9c0021fe0c947d4c78bfaf6ab15bfd7ddaf
     with:
       verify-caller-boundaries: false
 
@@ -122,7 +122,7 @@ jobs:
       contents: read
       actions: read
       id-token: write
-    uses: tsilva/.github/.github/workflows/vercel-fleet.yml@05a452b5f5ca0ad5fff9d41779aa242144094385
+    uses: tsilva/.github/.github/workflows/vercel-fleet.yml@3b2ee9c0021fe0c947d4c78bfaf6ab15bfd7ddaf
     with:
       operation: sync
 
@@ -143,7 +143,7 @@ jobs:
       contents: read
       actions: read
       id-token: write
-    uses: tsilva/.github/.github/workflows/broker-sentry.yml@05a452b5f5ca0ad5fff9d41779aa242144094385
+    uses: tsilva/.github/.github/workflows/broker-sentry.yml@3b2ee9c0021fe0c947d4c78bfaf6ab15bfd7ddaf
     with:
       project_id: prj_RWYGMgqwSR27K49CkXMtCwCtH9Pq
       project_name: dedrive
