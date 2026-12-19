@@ -11,7 +11,7 @@ it('serves the exact PDF.js module at an immutable same-origin path', () => {
   try {
     const source = readFileSync(createRequire(import.meta.url).resolve('pdfjs-dist/build/pdf.worker.min.mjs'));
     const hash = createHash('sha256').update(source).digest('hex');
-    expect(worker.workerPath).toBe(`/workers/pdf.${hash}.mjs`);
+    expect(worker.workerPath).toBe(`/workers/pdf.${hash}.js`);
     worker.prepare(dir);
     expect(readFileSync(join(dir, worker.workerPath)).equals(source)).toBe(true);
   } finally {

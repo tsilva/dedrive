@@ -46,6 +46,7 @@ release marker, cache hits, asset URLs and private request bypasses.
 
 PDF previews use the app origin so their module worker stays within the secure
 app's worker policy. The dev and build commands copy the locked PDF.js worker
-into `public/workers/` with its SHA-256 in the filename. Verify that URL returns
-the expected JavaScript bytes with immutable caching. Only the worker code is
+into `public/workers/` with the source SHA-256 in a `.js` filename for edge caching.
+The browser still loads it as a module. Verify a cache hit and compare the source
+before the Sentry debug ID appended by the release pipeline. Only the worker code is
 public. PDF contents remain in the browser.

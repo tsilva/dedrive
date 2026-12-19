@@ -5,7 +5,7 @@ const { join } = require('node:path');
 
 const source = readFileSync(require.resolve('pdfjs-dist/build/pdf.worker.min.mjs'));
 const digest = createHash('sha256').update(source).digest('hex');
-const name = `pdf.${digest}.mjs`;
+const name = `pdf.${digest}.js`;
 const workerPath = `/workers/${name}`;
 
 function prepare(publicDir) {

@@ -57,4 +57,4 @@ out/
 /.local/repo-inbox/
 /.internal/
 
-/public/workers/pdf.*.mjs
+/public/workers/pdf.*.js
