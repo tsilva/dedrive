@@ -27,8 +27,12 @@ const gitVersion = getGitVersion();
 const handoffSourceMaps = process.env.SENTRY_MAP_HANDOFF === "true";
 
 const nextConfig = {
+  ...(process.env.NEXT_R2 === "true"
+    ? { assetPrefix: "https://assets-dedrive.tsilva.eu/site-assets/next" }
+    : {}),
   productionBrowserSourceMaps: handoffSourceMaps,
   env: {
+    NEXT_PUBLIC_ASSET_SOURCE: process.env.NEXT_R2 === 'true' ? ' https://assets-dedrive.tsilva.eu/site-assets/next/_next/static/' : '',
     NEXT_PUBLIC_GIT_HASH: gitVersion.hash,
     NEXT_PUBLIC_GIT_DATE: gitVersion.date,
   },
