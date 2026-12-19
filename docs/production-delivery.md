@@ -43,3 +43,9 @@ Keep local and initial builds on the origin. Only the registered publisher sets
 Verify the staged release and every published object before promotion. After
 promotion or rollback, purge only the application hostname and check the new
 release marker, cache hits, asset URLs and private request bypasses.
+
+PDF previews use the app origin so their module worker stays within the secure
+app's worker policy. The dev and build commands copy the locked PDF.js worker
+into `public/workers/` with its SHA-256 in the filename. Verify that URL returns
+the expected JavaScript bytes with immutable caching. Only the worker code is
+public. PDF contents remain in the browser.

@@ -6,8 +6,8 @@
   "packageManager": "pnpm@10.27.0",
   "scripts": {
     "preinstall": "node -e \"const ua = process.env.npm_config_user_agent || ''; if (!ua.startsWith('pnpm/')) { console.error('Use pnpm for this repo.'); process.exit(1); }\"",
-    "dev": "node scripts/dev-server.mjs next dev",
-    "build": "next build",
+    "dev": "node scripts/pdf-worker.cjs && node scripts/dev-server.mjs next dev",
+    "build": "node scripts/pdf-worker.cjs && next build",
     "start": "node scripts/dev-server.mjs next start",
     "test": "vitest run",
     "test:watch": "vitest"

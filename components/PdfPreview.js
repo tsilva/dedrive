@@ -48,10 +48,7 @@ export default function PdfPreview({
       setError(null);
       setPdfDoc(null);
       const pdfjsLib = await import('pdfjs-dist');
-      pdfjsLib.GlobalWorkerOptions.workerSrc = new URL(
-        'pdfjs-dist/build/pdf.worker.min.mjs',
-        import.meta.url
-      ).toString();
+      pdfjsLib.GlobalWorkerOptions.workerSrc = process.env.NEXT_PUBLIC_PDF_WORKER;
 
       const arrayBuffer = await blob.arrayBuffer();
       loadingTask = pdfjsLib.getDocument({

@@ -56,3 +56,5 @@ out/
 /INBOX.md
 /.local/repo-inbox/
 /.internal/
+
+/public/workers/pdf.*.mjs

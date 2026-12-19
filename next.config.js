@@ -1,4 +1,5 @@
 /** @type {import('next').NextConfig} */
+const { workerPath } = require('./scripts/pdf-worker.cjs');
 const { execSync } = require('child_process');
 const { withSentryConfig } = require('@sentry/nextjs/config');
 
@@ -33,6 +34,7 @@ const nextConfig = {
   productionBrowserSourceMaps: handoffSourceMaps,
   env: {
     NEXT_PUBLIC_ASSET_SOURCE: process.env.NEXT_R2 === 'true' ? ' https://assets-dedrive.tsilva.eu/site-assets/next/_next/static/' : '',
+    NEXT_PUBLIC_PDF_WORKER: workerPath,
     NEXT_PUBLIC_GIT_HASH: gitVersion.hash,
     NEXT_PUBLIC_GIT_DATE: gitVersion.date,
   },
@@ -41,6 +43,12 @@ const nextConfig = {
   },
   async headers() {
     return [
+      {
+        source: workerPath,
+        headers: [
+          { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
+        ],
+      },
       {
         source: '/brand/:path*',
         headers: [
