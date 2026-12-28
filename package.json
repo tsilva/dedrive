@@ -7,7 +7,7 @@
   "scripts": {
     "preinstall": "node -e \"const ua = process.env.npm_config_user_agent || ''; if (!ua.startsWith('pnpm/')) { console.error('Use pnpm for this repo.'); process.exit(1); }\"",
     "dev": "node scripts/pdf-worker.cjs && node scripts/dev-server.mjs next dev",
-    "build": "node scripts/pdf-worker.cjs && next build",
+    "build": "node scripts/pdf-worker.cjs && next build && node scripts/check-function-build.mjs",
     "start": "node scripts/dev-server.mjs next start",
     "test": "vitest run",
     "test:watch": "vitest"

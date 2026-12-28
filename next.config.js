@@ -29,8 +29,13 @@ const handoffSourceMaps = process.env.SENTRY_MAP_HANDOFF === "true";
 
 const nextConfig = {
   ...(process.env.NEXT_R2 === "true"
-    ? { assetPrefix: "https://assets-dedrive.tsilva.eu/site-assets/next" }
+    ? {
+        assetPrefix: "https://assets-dedrive.tsilva.eu/site-assets/next",
+        deploymentId: process.env.VERCEL_DEPLOYMENT_ID,
+      }
     : {}),
+  // Prebuilt functions receive the release ID during the build.
+  experimental: { runtimeServerDeploymentId: false },
   productionBrowserSourceMaps: handoffSourceMaps,
   env: {
     NEXT_PUBLIC_ASSET_SOURCE: process.env.NEXT_R2 === 'true' ? ' https://assets-dedrive.tsilva.eu/site-assets/next/_next/static/' : '',

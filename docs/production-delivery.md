@@ -51,6 +51,15 @@ The browser still loads it as a module. Verify a cache hit and compare the sourc
 before the Sentry debug ID appended by the release pipeline. Only the worker code is
 public. PDF contents remain in the browser.
 
+## Prebuilt server functions
+
+The hosted build embeds the release ID from `VERCEL_DEPLOYMENT_ID`. Vercel
+functions must start without `NEXT_DEPLOYMENT_ID` in the runtime environment.
+The build checks the final server configuration and rejects an incorrect
+release ID or runtime-only resolution. Verify that `/app` renders the sign-in
+screen without shared caching after promotion and rollback. The cached
+homepage alone cannot verify the dynamic application.
+
 ## Brand artwork
 
 Keep the original brand PNGs in `image-assets/sources/` and their SHA-256 hashes in
