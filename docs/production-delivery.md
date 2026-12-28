@@ -50,3 +50,11 @@ into `public/workers/` with the source SHA-256 in a `.js` filename for edge cach
 The browser still loads it as a module. Verify a cache hit and compare the source
 before the Sentry debug ID appended by the release pipeline. Only the worker code is
 public. PDF contents remain in the browser.
+
+## Brand artwork
+
+Keep the original brand PNGs in `image-assets/sources/` and their SHA-256 hashes in
+`image-assets/provenance.json`. Verify those hashes before regenerating exports.
+Keep only the browser exports and supporting metadata in `public/brand/`.
+After deployment, check that Vercel Resources lists the generated icons and
+social image and contains no PNGs under `/brand/sources/`.

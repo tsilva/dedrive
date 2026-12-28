@@ -5,6 +5,26 @@
     {
       "path": "image-assets/sources/readme-logo-source.png",
       "sha256": "5a7b04266f5b8a644a60c601627fd6ea288233b5a42ef4b47116fb09353f8d02"
+    },
+    {
+      "path": "image-assets/sources/icon-source-keyed.png",
+      "sha256": "10b7fc8e44ad8d577cff66fbec8cd72c3088fb4ed0acba0be07b6bf50f9ebe40"
+    },
+    {
+      "path": "image-assets/sources/icon-source.png",
+      "sha256": "a45e577ecf93410b1a4d5456c50f1043326f93c0b307bd4ac4be6291d37a0a7d"
+    },
+    {
+      "path": "image-assets/sources/logo-source-keyed.png",
+      "sha256": "6aef035992059c2aebb8f55cdbdd0671bb8ba36336bdbdbb96e9ee47ee3fc70f"
+    },
+    {
+      "path": "image-assets/sources/logo-source.png",
+      "sha256": "3311188d428cec97dd2f60848b1ad7eb6b4e71cb70b6a6be1bdafdf93fd4a6ae"
+    },
+    {
+      "path": "image-assets/sources/social-source.png",
+      "sha256": "b458e31a0922a7d385fed7e31a2504c9e5d8177390a6f69244da4b479ea1ec26"
     }
   ],
   "exports": [
