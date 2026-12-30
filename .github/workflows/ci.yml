@@ -28,7 +28,7 @@ jobs:
       - name: Check gateway credential boundary offline
         run: python3 scripts/test_openrouter_preflight.py
 
-      - uses: tsilva/.github/.github/actions/setup-node-pnpm@c73183789a39ae9cb2543ae5c3059c8cbe64121a
+      - uses: tsilva/.github/.github/actions/setup-node-pnpm@13e95f41a078f108891f3950c62a08ec11ca48eb
         with:
           node-version: "24"
 
