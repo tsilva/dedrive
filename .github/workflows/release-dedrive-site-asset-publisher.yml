@@ -1,0 +1,28 @@
+name: Release dedrive-site-asset-publisher
+on:
+  workflow_dispatch:
+    inputs:
+      promote:
+        description: Stage and promote after verification (off for read-only checks)
+        type: boolean
+        default: false
+permissions: {}
+concurrency:
+  group: release-dedrive-site-asset-publisher
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: >-
+      github.repository == 'tsilva/dedrive' && github.repository_id == '1172540229' &&
+      github.ref == 'refs/heads/main' && github.run_attempt == '1' &&
+      github.actor_id == '26742' && github.triggering_actor == 'tsilva'
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    uses: tsilva/.github/.github/workflows/worker-release.yml@6f1fa0de14d6bc3413ae9f304e8145b229905118
+    with:
+      worker: dedrive-site-asset-publisher
+      revision: 6f1fa0de14d6bc3413ae9f304e8145b229905118
+      promote: ${{ inputs.promote }}
